@@ -1,0 +1,79 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Build & Test Validation
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: statusforge
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Run Linters Check
+        run: npm run lint
+
+      - name: Run Prettier Style Check
+        run: npx prettier --check "src/**/*.{ts,tsx,js,jsx,json,css,md}"
+
+      - name: Check TypeScript Compilation
+        run: npm run typecheck
+
+      - name: Generate Prisma Client
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/statusforge?schema=public
+          NEXTAUTH_SECRET: github_actions_runner_placeholder_secret_32_chars
+        run: npx prisma generate
+
+      - name: Validate Prisma Schema Syntax
+        run: npx prisma validate
+
+      - name: Run DB Migrations Against Service Test Container
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/statusforge?schema=public
+          NEXTAUTH_SECRET: github_actions_runner_placeholder_secret_32_chars
+        run: npx prisma migrate deploy
+
+      - name: Execute Database Seed Checks
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/statusforge?schema=public
+          NEXTAUTH_SECRET: github_actions_runner_placeholder_secret_32_chars
+        run: npm run db:seed
+
+      - name: Run Unit Tests Suite
+        run: npm run test
+
+      - name: Compile Next.js Production Build
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/statusforge?schema=public
+          NEXTAUTH_SECRET: github_actions_runner_placeholder_secret_32_chars
+        run: npm run build
