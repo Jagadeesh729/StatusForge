@@ -78,10 +78,7 @@ export default function LoginForm() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         {/* Email Field */}
         <div className="space-y-1">
-          <label
-            htmlFor="email"
-            className="text-xs font-semibold text-zinc-400 block"
-          >
+          <label htmlFor="email" className="text-xs font-semibold text-zinc-400 block">
             Email Address
           </label>
           <div className="relative">
@@ -109,10 +106,7 @@ export default function LoginForm() {
         {/* Password Field */}
         <div className="space-y-1">
           <div className="flex justify-between items-center">
-            <label
-              htmlFor="password"
-              className="text-xs font-semibold text-zinc-400"
-            >
+            <label htmlFor="password" className="text-xs font-semibold text-zinc-400">
               Password
             </label>
             <a

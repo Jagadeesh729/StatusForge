@@ -2,10 +2,7 @@
 
 import { AuthService } from '../../../server/services/AuthService';
 
-export async function logoutAction(params: {
-  userId: string;
-  orgId: string | null;
-}) {
+export async function logoutAction(params: { userId: string; orgId: string | null }) {
   const authService = new AuthService();
 
   await authService.logAuthEvent({

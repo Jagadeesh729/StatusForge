@@ -30,13 +30,8 @@ export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     'UPDATE_SERVICE',
     'MANAGE_SUBSCRIBERS',
   ],
-  EDITOR: [
-    'READ_STATUS',
-    'UPDATE_INCIDENT',
-  ],
-  VIEWER: [
-    'READ_STATUS',
-  ],
+  EDITOR: ['READ_STATUS', 'UPDATE_INCIDENT'],
+  VIEWER: ['READ_STATUS'],
 };
 
 // Check if a role possesses a specific permission

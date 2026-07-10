@@ -41,10 +41,16 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             <AlertTriangle className="h-6 w-6" />
           </div>
           <div className="space-y-1">
-            <h3 id="confirm-dialog-title" className="font-bold text-base text-zinc-900 dark:text-zinc-50">
+            <h3
+              id="confirm-dialog-title"
+              className="font-bold text-base text-zinc-900 dark:text-zinc-50"
+            >
               {title}
             </h3>
-            <p id="confirm-dialog-message" className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            <p
+              id="confirm-dialog-message"
+              className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed"
+            >
               {message}
             </p>
           </div>

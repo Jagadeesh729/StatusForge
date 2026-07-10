@@ -85,9 +85,10 @@ export class StatusAggregationService {
         // Determine if an incident was active on this day affecting this service
         const activeIncidentOnDay = allIncidents.find((inc) => {
           const incStart = new Date(inc.createdAt).toISOString().split('T')[0];
-          const incEnd = inc.status === 'RESOLVED' && inc.updatedAt
-            ? new Date(inc.updatedAt).toISOString().split('T')[0]
-            : '9999-12-31';
+          const incEnd =
+            inc.status === 'RESOLVED' && inc.updatedAt
+              ? new Date(inc.updatedAt).toISOString().split('T')[0]
+              : '9999-12-31';
 
           const affectsSvc = inc.affectedServices.some((as) => as.serviceId === svc.id);
           return affectsSvc && dateStr >= incStart && dateStr <= incEnd;

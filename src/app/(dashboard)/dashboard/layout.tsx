@@ -4,16 +4,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '../../../lib/auth';
 import Link from 'next/link';
 import { ThemeToggle } from '../../../components/ui/ThemeToggle';
-import {
-  Shield,
-  Activity,
-  Cpu,
-  Clock,
-  History,
-  LogOut,
-  Menu,
-  Mail,
-} from 'lucide-react';
+import { Shield, Activity, Cpu, Clock, History, LogOut, Menu, Mail } from 'lucide-react';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -31,10 +22,25 @@ export default async function DashboardLayout({ children }: DashboardLayoutProps
   const initial = email ? email[0].toUpperCase() : 'U';
 
   const menuItems = [
-    { name: 'Dashboard', href: '/dashboard', icon: Activity, roles: ['OWNER', 'ADMIN', 'EDITOR', 'VIEWER'] },
+    {
+      name: 'Dashboard',
+      href: '/dashboard',
+      icon: Activity,
+      roles: ['OWNER', 'ADMIN', 'EDITOR', 'VIEWER'],
+    },
     { name: 'Services', href: '/dashboard/services', icon: Cpu, roles: ['OWNER', 'ADMIN'] },
-    { name: 'Incidents', href: '/dashboard/incidents', icon: Shield, roles: ['OWNER', 'ADMIN', 'EDITOR'] },
-    { name: 'Maintenance', href: '/dashboard/maintenance', icon: Clock, roles: ['OWNER', 'ADMIN', 'EDITOR'] },
+    {
+      name: 'Incidents',
+      href: '/dashboard/incidents',
+      icon: Shield,
+      roles: ['OWNER', 'ADMIN', 'EDITOR'],
+    },
+    {
+      name: 'Maintenance',
+      href: '/dashboard/maintenance',
+      icon: Clock,
+      roles: ['OWNER', 'ADMIN', 'EDITOR'],
+    },
     { name: 'Audit Logs', href: '/dashboard/audit-logs', icon: History, roles: ['OWNER', 'ADMIN'] },
     { name: 'Subscribers', href: '/dashboard/subscribers', icon: Mail, roles: ['OWNER', 'ADMIN'] },
   ];
@@ -43,7 +49,6 @@ export default async function DashboardLayout({ children }: DashboardLayoutProps
 
   return (
     <div className="flex h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
-      
       {/* 1. Sidebar Wrapper */}
       <aside className="hidden md:flex flex-col w-64 bg-white dark:bg-zinc-950 border-r border-zinc-200 dark:border-zinc-900">
         {/* Branding header */}
@@ -110,7 +115,10 @@ export default async function DashboardLayout({ children }: DashboardLayoutProps
               <Menu className="h-5 w-5" />
             </button>
             <div className="text-xs text-zinc-400 select-none">
-              <span>Admin Console</span> / <span className="text-zinc-600 dark:text-zinc-300 font-semibold uppercase">Management</span>
+              <span>Admin Console</span> /{' '}
+              <span className="text-zinc-600 dark:text-zinc-300 font-semibold uppercase">
+                Management
+              </span>
             </div>
           </div>
 

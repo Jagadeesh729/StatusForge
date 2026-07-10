@@ -20,9 +20,7 @@ export default function LoginPage() {
           <h2 className="text-2xl font-bold tracking-tight text-zinc-100">
             Sign in to your account
           </h2>
-          <p className="mt-2 text-xs text-zinc-500">
-            Admin console and incident timeline portal
-          </p>
+          <p className="mt-2 text-xs text-zinc-500">Admin console and incident timeline portal</p>
         </div>
 
         <LoginForm />

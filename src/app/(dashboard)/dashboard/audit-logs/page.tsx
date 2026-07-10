@@ -66,17 +66,13 @@ export default async function AuditLogsPage({ searchParams }: PageProps) {
     {
       header: 'Actor',
       accessor: (item: any) => (
-        <span className="text-xs text-zinc-600 dark:text-zinc-300">
-          {item.user.email}
-        </span>
+        <span className="text-xs text-zinc-600 dark:text-zinc-300">{item.user.email}</span>
       ),
     },
     {
       header: 'IP Address',
       accessor: (item: any) => (
-        <span className="text-xs font-mono text-zinc-400">
-          {item.ipAddress || '—'}
-        </span>
+        <span className="text-xs font-mono text-zinc-400">{item.ipAddress || '—'}</span>
       ),
     },
     {
@@ -98,12 +94,17 @@ export default async function AuditLogsPage({ searchParams }: PageProps) {
           Audit Trail Log History
         </h2>
         <p className="text-xs text-zinc-500">
-          Trace structural alterations, status writes, and state mutations mapped across the organization workspace.
+          Trace structural alterations, status writes, and state mutations mapped across the
+          organization workspace.
         </p>
       </div>
 
       {/* Grid */}
-      <DataTable data={displayLogs} columns={columns} emptyMessage="No admin activity logs recorded." />
+      <DataTable
+        data={displayLogs}
+        columns={columns}
+        emptyMessage="No admin activity logs recorded."
+      />
 
       {/* Pagination Toolbar */}
       {(cursor || nextCursor) && (

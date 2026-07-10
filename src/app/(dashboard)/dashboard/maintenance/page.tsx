@@ -29,7 +29,8 @@ export default async function MaintenanceDashboardPage() {
           Scheduled Maintenance Events
         </h2>
         <p className="text-xs text-zinc-500">
-          Schedule down-times, update active progression alerts, or cancel upcoming maintenance events.
+          Schedule down-times, update active progression alerts, or cancel upcoming maintenance
+          events.
         </p>
       </div>
 

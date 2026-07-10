@@ -3,5 +3,6 @@ export type ActionResponse<T> =
   | {
       success: false;
       error: string;
-      code: 'UNAUTHORIZED' | 'FORBIDDEN' | 'VALIDATION_FAILED' | 'CONCURRENCY_ERROR' | 'SYSTEM_ERROR';
+      code:
+        'UNAUTHORIZED' | 'FORBIDDEN' | 'VALIDATION_FAILED' | 'CONCURRENCY_ERROR' | 'SYSTEM_ERROR';
     };

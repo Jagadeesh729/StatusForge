@@ -14,7 +14,11 @@ interface DataTableProps<T> {
   emptyMessage?: string;
 }
 
-export function DataTable<T>({ data, columns, emptyMessage = 'No data available.' }: DataTableProps<T>) {
+export function DataTable<T>({
+  data,
+  columns,
+  emptyMessage = 'No data available.',
+}: DataTableProps<T>) {
   if (data.length === 0) {
     return (
       <div className="text-center py-12 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-500 text-sm">
@@ -29,7 +33,10 @@ export function DataTable<T>({ data, columns, emptyMessage = 'No data available.
         <thead>
           <tr className="border-b border-zinc-200 dark:border-zinc-900 bg-zinc-50 dark:bg-zinc-900/40 text-zinc-500 font-semibold select-none">
             {columns.map((col, idx) => (
-              <th key={idx} className={`p-4 font-semibold text-xs uppercase tracking-wider ${col.className || ''}`}>
+              <th
+                key={idx}
+                className={`p-4 font-semibold text-xs uppercase tracking-wider ${col.className || ''}`}
+              >
                 {col.header}
               </th>
             ))}
@@ -37,9 +44,15 @@ export function DataTable<T>({ data, columns, emptyMessage = 'No data available.
         </thead>
         <tbody className="divide-y divide-zinc-200 dark:divide-zinc-900">
           {data.map((item, rowIdx) => (
-            <tr key={rowIdx} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-900/20 transition-colors">
+            <tr
+              key={rowIdx}
+              className="hover:bg-zinc-50/50 dark:hover:bg-zinc-900/20 transition-colors"
+            >
               {columns.map((col, colIdx) => (
-                <td key={colIdx} className={`p-4 align-middle text-zinc-700 dark:text-zinc-300 ${col.className || ''}`}>
+                <td
+                  key={colIdx}
+                  className={`p-4 align-middle text-zinc-700 dark:text-zinc-300 ${col.className || ''}`}
+                >
                   {col.accessor(item)}
                 </td>
               ))}

@@ -10,7 +10,10 @@ export async function GET(req: NextRequest) {
 
   if (!token) {
     return new Response(
-      renderErrorHtml('Invalid Verification Request', 'The verification token parameter is missing from the URL.'),
+      renderErrorHtml(
+        'Invalid Verification Request',
+        'The verification token parameter is missing from the URL.'
+      ),
       { headers: { 'content-type': 'text/html' }, status: 400 }
     );
   }
@@ -26,8 +29,11 @@ export async function GET(req: NextRequest) {
     const slug = org?.slug || 'acme';
     return NextResponse.redirect(new URL(`/org/${slug}?subscribed=true`, req.url));
   } catch (err: any) {
-    const title = err.message.includes('expired') ? 'Verification Link Expired' : 'Invalid Verification Token';
-    const message = err.message || 'The subscription verification token is invalid or has already been used.';
+    const title = err.message.includes('expired')
+      ? 'Verification Link Expired'
+      : 'Invalid Verification Token';
+    const message =
+      err.message || 'The subscription verification token is invalid or has already been used.';
     return new Response(renderErrorHtml(title, message), {
       headers: { 'content-type': 'text/html' },
       status: 400,

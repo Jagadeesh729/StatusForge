@@ -14,7 +14,11 @@ export const revalidate = 60; // Revalidate static cache every 60 seconds
 import { Metadata } from 'next';
 import { PrismaServiceRepository } from '../../../../server/repositories/PrismaServiceRepository';
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const serviceRepo = new PrismaServiceRepository();
   const org = await serviceRepo.findOrgBySlug(slug);
@@ -88,20 +92,20 @@ export default async function PublicStatusPage({ params, searchParams }: PagePro
       {
         '@type': 'Organization',
         '@id': `https://statusforge.com/org/${slug}#organization`,
-        'name': data.orgName,
-        'url': `https://statusforge.com/org/${slug}`,
+        name: data.orgName,
+        url: `https://statusforge.com/org/${slug}`,
       },
       {
         '@type': 'WebPage',
         '@id': `https://statusforge.com/org/${slug}#webpage`,
-        'url': `https://statusforge.com/org/${slug}`,
-        'name': `${data.orgName} System Status`,
-        'description': `Real-time uptime and incident tracking dashboard for ${data.orgName} platforms.`,
-        'isPartOf': {
+        url: `https://statusforge.com/org/${slug}`,
+        name: `${data.orgName} System Status`,
+        description: `Real-time uptime and incident tracking dashboard for ${data.orgName} platforms.`,
+        isPartOf: {
           '@type': 'SoftwareApplication',
-          'name': 'StatusForge',
-          'applicationCategory': 'DeveloperApplication',
-          'operatingSystem': 'All',
+          name: 'StatusForge',
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'All',
         },
       },
     ],
@@ -138,14 +142,14 @@ export default async function PublicStatusPage({ params, searchParams }: PagePro
 
       {/* 2. Main Page Layout */}
       <main className="max-w-4xl mx-auto px-4 py-8 space-y-8">
-        
         {subscribed === 'true' && (
           <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-semibold rounded-xl flex items-center gap-2.5 shadow-sm animate-in slide-in-from-top duration-300">
             <Shield className="h-5 w-5 text-emerald-500" />
-            Your email subscription has been successfully verified! You will now receive alert updates.
+            Your email subscription has been successfully verified! You will now receive alert
+            updates.
           </div>
         )}
-        
+
         {/* Maintenance Indicator Banner */}
         <MaintenanceBanner maintenance={data.maintenance} />
 
@@ -157,20 +161,22 @@ export default async function PublicStatusPage({ params, searchParams }: PagePro
           role="status"
         >
           <div className="space-y-1">
-            <h2 className="text-xl font-bold tracking-tight">
-              {data.overallStatusMessage}
-            </h2>
+            <h2 className="text-xl font-bold tracking-tight">{data.overallStatusMessage}</h2>
             <p className="text-xs opacity-90">
               Uptime verified continuously against multiple global telemetry nodes.
             </p>
           </div>
           <span className="flex h-3.5 w-3.5 relative items-center justify-center">
-            <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-              statusIndicatorStyles[data.overallStatus]
-            }`} />
-            <span className={`relative inline-flex rounded-full h-3 w-3 ${
-              statusIndicatorStyles[data.overallStatus]
-            }`} />
+            <span
+              className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                statusIndicatorStyles[data.overallStatus]
+              }`}
+            />
+            <span
+              className={`relative inline-flex rounded-full h-3 w-3 ${
+                statusIndicatorStyles[data.overallStatus]
+              }`}
+            />
           </span>
         </div>
 
@@ -240,9 +246,11 @@ export default async function PublicStatusPage({ params, searchParams }: PagePro
                           <span className="text-[11px] font-mono text-zinc-400">
                             {svc.uptimePercentage}% uptime
                           </span>
-                          <span className={`h-2.5 w-2.5 rounded-full ${
-                            statusIndicatorStyles[svc.status]
-                          }`} />
+                          <span
+                            className={`h-2.5 w-2.5 rounded-full ${
+                              statusIndicatorStyles[svc.status]
+                            }`}
+                          />
                         </div>
                       </div>
 
@@ -302,5 +310,3 @@ export default async function PublicStatusPage({ params, searchParams }: PagePro
     </div>
   );
 }
-
-

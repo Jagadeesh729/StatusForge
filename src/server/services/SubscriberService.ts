@@ -27,7 +27,10 @@ export class SubscriberService {
   /**
    * Create a new subscription record (Double Opt-In process)
    */
-  async subscribe(orgSlug: string, email: string): Promise<{ status: 'CREATED' | 'ALREADY_VERIFIED' | 'RESENT' }> {
+  async subscribe(
+    orgSlug: string,
+    email: string
+  ): Promise<{ status: 'CREATED' | 'ALREADY_VERIFIED' | 'RESENT' }> {
     this.validateEmail(email);
 
     const org = await this.serviceRepo.findOrgBySlug(orgSlug);
@@ -52,7 +55,7 @@ export class SubscriberService {
       if (existing.status === 'VERIFIED') {
         return { status: 'ALREADY_VERIFIED' };
       }
-      
+
       // If pending or unsubscribed, we rotate verification token and resend
       const rawToken = crypto.randomUUID();
       const tokenHash = hashToken(rawToken);
@@ -100,7 +103,9 @@ export class SubscriberService {
     const isExpired = Date.now() - subscriber.createdAt.getTime() > expiryLimit;
 
     if (isExpired) {
-      throw new BusinessValidationError('The verification link has expired. Please submit a new subscription request.');
+      throw new BusinessValidationError(
+        'The verification link has expired. Please submit a new subscription request.'
+      );
     }
 
     if (subscriber.status === 'VERIFIED') {
@@ -148,7 +153,9 @@ export class SubscriberService {
     }
 
     if (sub.status === 'VERIFIED') {
-      throw new BusinessValidationError('This subscriber has already verified their email address.');
+      throw new BusinessValidationError(
+        'This subscriber has already verified their email address.'
+      );
     }
 
     const rawToken = crypto.randomUUID();

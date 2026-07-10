@@ -23,11 +23,7 @@ export class PrismaMaintenanceRepository implements IMaintenanceRepository {
     });
   }
 
-  async findPastByOrgSlug(
-    orgSlug: string,
-    limit: number,
-    offset: number
-  ): Promise<Maintenance[]> {
+  async findPastByOrgSlug(orgSlug: string, limit: number, offset: number): Promise<Maintenance[]> {
     return db.maintenance.findMany({
       where: {
         organization: {
@@ -52,13 +48,20 @@ export class PrismaMaintenanceRepository implements IMaintenanceRepository {
     });
   }
 
-  async create(data: Prisma.MaintenanceCreateInput, tx?: Prisma.TransactionClient): Promise<Maintenance> {
+  async create(
+    data: Prisma.MaintenanceCreateInput,
+    tx?: Prisma.TransactionClient
+  ): Promise<Maintenance> {
     return this.getClient(tx).maintenance.create({
       data,
     });
   }
 
-  async update(id: string, data: Prisma.MaintenanceUpdateInput, tx?: Prisma.TransactionClient): Promise<Maintenance> {
+  async update(
+    id: string,
+    data: Prisma.MaintenanceUpdateInput,
+    tx?: Prisma.TransactionClient
+  ): Promise<Maintenance> {
     return this.getClient(tx).maintenance.update({
       where: { id },
       data,

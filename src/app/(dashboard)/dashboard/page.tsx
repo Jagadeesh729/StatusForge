@@ -3,14 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '../../../lib/auth';
 import { redirect } from 'next/navigation';
 import { db } from '../../../lib/db';
-import {
-  Cpu,
-  ShieldAlert,
-  Clock,
-  Users,
-  History,
-  Activity,
-} from 'lucide-react';
+import { Cpu, ShieldAlert, Clock, Users, History, Activity } from 'lucide-react';
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
@@ -21,45 +14,63 @@ export default async function DashboardPage() {
   const orgId = session.user.organizationId;
 
   // Run statistics queries in parallel
-  const [
-    serviceCount,
-    activeIncidentCount,
-    upcomingMaintenanceCount,
-    subscriberCount,
-    recentLogs,
-  ] = await Promise.all([
-    db.service.count({ where: { orgId, deletedAt: null } }),
-    db.incident.count({
-      where: {
-        orgId,
-        status: { in: ['INVESTIGATING', 'IDENTIFIED', 'MONITORING'] },
-        deletedAt: null,
-      },
-    }),
-    db.maintenance.count({
-      where: {
-        orgId,
-        status: { in: ['SCHEDULED', 'IN_PROGRESS'] },
-      },
-    }),
-    db.subscriber.count({ where: { orgId, status: 'VERIFIED' } }),
-    db.auditLog.findMany({
-      where: { orgId },
-      orderBy: { createdAt: 'desc' },
-      take: 5,
-      include: {
-        user: {
-          select: { email: true },
+  const [serviceCount, activeIncidentCount, upcomingMaintenanceCount, subscriberCount, recentLogs] =
+    await Promise.all([
+      db.service.count({ where: { orgId, deletedAt: null } }),
+      db.incident.count({
+        where: {
+          orgId,
+          status: { in: ['INVESTIGATING', 'IDENTIFIED', 'MONITORING'] },
+          deletedAt: null,
         },
-      },
-    }),
-  ]);
+      }),
+      db.maintenance.count({
+        where: {
+          orgId,
+          status: { in: ['SCHEDULED', 'IN_PROGRESS'] },
+        },
+      }),
+      db.subscriber.count({ where: { orgId, status: 'VERIFIED' } }),
+      db.auditLog.findMany({
+        where: { orgId },
+        orderBy: { createdAt: 'desc' },
+        take: 5,
+        include: {
+          user: {
+            select: { email: true },
+          },
+        },
+      }),
+    ]);
 
   const cards = [
-    { title: 'Active Services', value: serviceCount, icon: Cpu, color: 'text-blue-500 bg-blue-500/10' },
-    { title: 'Open Incidents', value: activeIncidentCount, icon: ShieldAlert, color: activeIncidentCount > 0 ? 'text-red-500 bg-red-500/10 animate-pulse' : 'text-zinc-500 bg-zinc-500/10' },
-    { title: 'Scheduled Maintenance', value: upcomingMaintenanceCount, icon: Clock, color: 'text-amber-500 bg-amber-500/10' },
-    { title: 'Verified Subscribers', value: subscriberCount, icon: Users, color: 'text-emerald-500 bg-emerald-500/10' },
+    {
+      title: 'Active Services',
+      value: serviceCount,
+      icon: Cpu,
+      color: 'text-blue-500 bg-blue-500/10',
+    },
+    {
+      title: 'Open Incidents',
+      value: activeIncidentCount,
+      icon: ShieldAlert,
+      color:
+        activeIncidentCount > 0
+          ? 'text-red-500 bg-red-500/10 animate-pulse'
+          : 'text-zinc-500 bg-zinc-500/10',
+    },
+    {
+      title: 'Scheduled Maintenance',
+      value: upcomingMaintenanceCount,
+      icon: Clock,
+      color: 'text-amber-500 bg-amber-500/10',
+    },
+    {
+      title: 'Verified Subscribers',
+      value: subscriberCount,
+      icon: Users,
+      color: 'text-emerald-500 bg-emerald-500/10',
+    },
   ];
 
   return (
@@ -101,7 +112,6 @@ export default async function DashboardPage() {
 
       {/* Main Panel grids */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
         {/* Recent Activity Logs */}
         <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-900 rounded-xl p-5 shadow-sm lg:col-span-2 space-y-4">
           <div className="flex items-center gap-2 pb-2 border-b border-zinc-100 dark:border-zinc-800">

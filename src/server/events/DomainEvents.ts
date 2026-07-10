@@ -40,14 +40,14 @@ export class DomainEventBus {
     for (const event of eventsToProcess) {
       try {
         const slug = event.orgSlug.toLowerCase();
-        
+
         // Dynamic Next.js Cache Invalidation matching fine-grained tags
         switch (event.type) {
           case 'SERVICE_UPDATED':
             revalidateTag(`org:${slug}:services`);
             revalidateTag(`org:${slug}:dashboard`);
             break;
-            
+
           case 'INCIDENT_CREATED':
           case 'INCIDENT_UPDATED':
           case 'INCIDENT_RESOLVED':
@@ -55,7 +55,7 @@ export class DomainEventBus {
             revalidateTag(`org:${slug}:services`); // incident updates modify overall service states
             revalidateTag(`org:${slug}:dashboard`);
             break;
-            
+
           case 'MAINTENANCE_SCHEDULED':
           case 'MAINTENANCE_UPDATED':
           case 'MAINTENANCE_COMPLETED':
@@ -86,7 +86,9 @@ export class DomainEventBus {
 
             for (const sub of subscribers) {
               if (type === 'MAINTENANCE_SCHEDULED' && payload.maintenanceId) {
-                const maint = await db.maintenance.findUnique({ where: { id: payload.maintenanceId } });
+                const maint = await db.maintenance.findUnique({
+                  where: { id: payload.maintenanceId },
+                });
                 if (maint) {
                   await service.notifyMaintenance(
                     sub.email,
@@ -112,7 +114,6 @@ export class DomainEventBus {
             }
           });
         }
-        
       } catch (err) {
         console.error(`Failed to process domain event of type ${event.type}:`, err);
       }

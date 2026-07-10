@@ -5,7 +5,10 @@ import { Subscriber } from '@prisma/client';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { DataTable } from '../../../../components/ui/DataTable';
 import { ConfirmDialog } from '../../../../components/ui/ConfirmDialog';
-import { deleteSubscriberAction, resendVerificationAction } from '../../../../features/admin/actions/subscribers.actions';
+import {
+  deleteSubscriberAction,
+  resendVerificationAction,
+} from '../../../../features/admin/actions/subscribers.actions';
 import { Mail, Trash2, RotateCw, Search, Filter, AlertCircle, CheckCircle } from 'lucide-react';
 
 interface SubscribersClientViewProps {
@@ -106,12 +109,17 @@ export const SubscribersClientView: React.FC<SubscribersClientViewProps> = ({
       header: 'Status',
       accessor: (item: Subscriber) => {
         let badgeColor = 'bg-zinc-100 text-zinc-650';
-        if (item.status === 'VERIFIED') badgeColor = 'bg-emerald-500/10 text-emerald-650 dark:text-emerald-450';
-        else if (item.status === 'PENDING') badgeColor = 'bg-blue-500/10 text-blue-650 dark:text-blue-450';
-        else if (item.status === 'UNSUBSCRIBED') badgeColor = 'bg-red-500/10 text-red-650 dark:text-red-450';
+        if (item.status === 'VERIFIED')
+          badgeColor = 'bg-emerald-500/10 text-emerald-650 dark:text-emerald-450';
+        else if (item.status === 'PENDING')
+          badgeColor = 'bg-blue-500/10 text-blue-650 dark:text-blue-450';
+        else if (item.status === 'UNSUBSCRIBED')
+          badgeColor = 'bg-red-500/10 text-red-650 dark:text-red-450';
 
         return (
-          <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${badgeColor}`}>
+          <span
+            className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${badgeColor}`}
+          >
             {item.status}
           </span>
         );
@@ -198,7 +206,11 @@ export const SubscribersClientView: React.FC<SubscribersClientViewProps> = ({
       )}
 
       {/* 2. Data Grid */}
-      <DataTable data={subList} columns={columns} emptyMessage="No alert subscribers found matching parameters." />
+      <DataTable
+        data={subList}
+        columns={columns}
+        emptyMessage="No alert subscribers found matching parameters."
+      />
 
       {/* 3. Pagination Controls */}
       {totalPages > 1 && (

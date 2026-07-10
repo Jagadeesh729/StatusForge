@@ -5,13 +5,24 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Service } from '@prisma/client';
-import { createServiceAction, updateServiceAction } from '../../../../features/admin/actions/services.actions';
+import {
+  createServiceAction,
+  updateServiceAction,
+} from '../../../../features/admin/actions/services.actions';
 
 const serviceFormSchema = z.object({
   name: z.string().min(1, 'Name is required').max(100, 'Name must be under 100 characters'),
-  description: z.string().max(500, 'Description must be under 500 characters').optional().or(z.literal('')),
+  description: z
+    .string()
+    .max(500, 'Description must be under 500 characters')
+    .optional()
+    .or(z.literal('')),
   status: z.enum(['OPERATIONAL', 'DEGRADED', 'PARTIAL_OUTAGE', 'MAJOR_OUTAGE']),
-  groupName: z.string().max(100, 'Group Name must be under 100 characters').optional().or(z.literal('')),
+  groupName: z
+    .string()
+    .max(100, 'Group Name must be under 100 characters')
+    .optional()
+    .or(z.literal('')),
 });
 
 type ServiceFormValues = z.infer<typeof serviceFormSchema>;
@@ -76,7 +87,10 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({ service, onSuccess, on
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-xl shadow-sm">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="space-y-4 max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-xl shadow-sm"
+    >
       <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-50 border-b border-zinc-100 dark:border-zinc-850 pb-3">
         {service ? 'Edit Service Properties' : 'Register New Service'}
       </h3>
@@ -100,7 +114,9 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({ service, onSuccess, on
           disabled={isLoading}
         />
         {errors.name && (
-          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">{errors.name.message}</p>
+          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">
+            {errors.name.message}
+          </p>
         )}
       </div>
 
@@ -118,7 +134,9 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({ service, onSuccess, on
           disabled={isLoading}
         />
         {errors.description && (
-          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">{errors.description.message}</p>
+          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">
+            {errors.description.message}
+          </p>
         )}
       </div>
 
@@ -135,7 +153,9 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({ service, onSuccess, on
           disabled={isLoading}
         />
         {errors.groupName && (
-          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">{errors.groupName.message}</p>
+          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">
+            {errors.groupName.message}
+          </p>
         )}
       </div>
 
@@ -156,7 +176,9 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({ service, onSuccess, on
           <option value="MAJOR_OUTAGE">Major Outage</option>
         </select>
         {errors.status && (
-          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">{errors.status.message}</p>
+          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">
+            {errors.status.message}
+          </p>
         )}
       </div>
 

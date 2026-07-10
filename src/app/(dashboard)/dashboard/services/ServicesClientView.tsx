@@ -66,22 +66,26 @@ export const ServicesClientView: React.FC<ServicesClientViewProps> = ({ initialS
     {
       header: 'Group',
       accessor: (item: Service) => (
-        <span className="text-xs text-zinc-500 dark:text-zinc-400">
-          {item.groupName || '—'}
-        </span>
+        <span className="text-xs text-zinc-500 dark:text-zinc-400">{item.groupName || '—'}</span>
       ),
     },
     {
       header: 'Status',
       accessor: (item: Service) => {
         let badgeColor = 'bg-zinc-100 text-zinc-650 dark:bg-zinc-900/50 dark:text-zinc-400';
-        if (item.status === 'OPERATIONAL') badgeColor = 'bg-emerald-500/10 text-emerald-650 dark:text-emerald-450';
-        else if (item.status === 'DEGRADED') badgeColor = 'bg-amber-500/10 text-amber-650 dark:text-amber-450';
-        else if (item.status === 'PARTIAL_OUTAGE') badgeColor = 'bg-orange-500/10 text-orange-650 dark:text-orange-450';
-        else if (item.status === 'MAJOR_OUTAGE') badgeColor = 'bg-red-500/10 text-red-650 dark:text-red-450';
+        if (item.status === 'OPERATIONAL')
+          badgeColor = 'bg-emerald-500/10 text-emerald-650 dark:text-emerald-450';
+        else if (item.status === 'DEGRADED')
+          badgeColor = 'bg-amber-500/10 text-amber-650 dark:text-amber-450';
+        else if (item.status === 'PARTIAL_OUTAGE')
+          badgeColor = 'bg-orange-500/10 text-orange-650 dark:text-orange-450';
+        else if (item.status === 'MAJOR_OUTAGE')
+          badgeColor = 'bg-red-500/10 text-red-650 dark:text-red-450';
 
         return (
-          <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${badgeColor}`}>
+          <span
+            className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${badgeColor}`}
+          >
             {item.status.replace('_', ' ')}
           </span>
         );
@@ -155,7 +159,11 @@ export const ServicesClientView: React.FC<ServicesClientViewProps> = ({ initialS
           />
         </div>
       ) : (
-        <DataTable data={services} columns={columns} emptyMessage="No system services registered yet." />
+        <DataTable
+          data={services}
+          columns={columns}
+          emptyMessage="No system services registered yet."
+        />
       )}
 
       {/* Delete dialog */}

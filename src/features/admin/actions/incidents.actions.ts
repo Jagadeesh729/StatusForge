@@ -17,7 +17,9 @@ const createIncidentSchema = z.object({
   status: z.enum(['INVESTIGATING', 'IDENTIFIED', 'MONITORING', 'RESOLVED']),
   severity: z.enum(['MINOR', 'MAJOR', 'CRITICAL']),
   updateMessage: z.string().min(1, 'Initial update message is required').max(1000),
-  affectedServiceIds: z.array(z.string().uuid()).min(1, 'At least one affected service is required'),
+  affectedServiceIds: z
+    .array(z.string().uuid())
+    .min(1, 'At least one affected service is required'),
 });
 
 const resolveIncidentSchema = z.object({
@@ -31,8 +33,8 @@ const addIncidentUpdateSchema = z.object({
 });
 
 /**
-   * Helper to build request context from NextAuth session and request headers.
-   */
+ * Helper to build request context from NextAuth session and request headers.
+ */
 async function getAuthContext(): Promise<AuthenticatedContext | null> {
   const session = await getServerSession(authOptions);
   if (!session?.user || !session.user.organizationId) {
@@ -60,9 +62,7 @@ async function getAuthContext(): Promise<AuthenticatedContext | null> {
   };
 }
 
-export async function createIncidentAction(
-  rawInput: unknown
-): Promise<ActionResponse<Incident>> {
+export async function createIncidentAction(rawInput: unknown): Promise<ActionResponse<Incident>> {
   try {
     const ctx = await getAuthContext();
     if (!ctx) {
@@ -111,7 +111,12 @@ export async function resolveIncidentAction(
       };
     }
 
-    const incident = await adminService.resolveIncident(ctx, incidentId, parsed.data.message, parsed.data.updatedAt);
+    const incident = await adminService.resolveIncident(
+      ctx,
+      incidentId,
+      parsed.data.message,
+      parsed.data.updatedAt
+    );
     return { success: true, data: incident };
   } catch (err: any) {
     if (err.name === 'PermissionDeniedError') {
@@ -147,7 +152,12 @@ export async function addIncidentUpdateAction(
       };
     }
 
-    const update = await adminService.addIncidentUpdate(ctx, incidentId, parsed.data.status, parsed.data.message);
+    const update = await adminService.addIncidentUpdate(
+      ctx,
+      incidentId,
+      parsed.data.status,
+      parsed.data.message
+    );
     return { success: true, data: update };
   } catch (err: any) {
     if (err.name === 'PermissionDeniedError') {

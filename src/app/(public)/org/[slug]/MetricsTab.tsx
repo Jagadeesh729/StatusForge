@@ -46,7 +46,9 @@ export const MetricsTab: React.FC<MetricsTabProps> = ({ metrics }) => {
               <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">
                 {svcMetric.serviceName}
               </h4>
-              <span className="text-[10px] text-zinc-400 font-mono">Response Time (Last 30 Days)</span>
+              <span className="text-[10px] text-zinc-400 font-mono">
+                Response Time (Last 30 Days)
+              </span>
             </div>
 
             {/* Stable height dimensions container */}
@@ -57,12 +59,23 @@ export const MetricsTab: React.FC<MetricsTabProps> = ({ metrics }) => {
                   margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
                 >
                   <defs>
-                    <linearGradient id={`colorUptime-${svcMetric.serviceId}`} x1="0" y1="0" x2="0" y2="1">
+                    <linearGradient
+                      id={`colorUptime-${svcMetric.serviceId}`}
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
                       <stop offset="5%" stopColor="#10b981" stopOpacity={0.2} />
                       <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e4e4e7" className="dark:stroke-zinc-800" />
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    vertical={false}
+                    stroke="#e4e4e7"
+                    className="dark:stroke-zinc-800"
+                  />
                   <XAxis
                     dataKey="date"
                     tick={{ fontSize: 10 }}

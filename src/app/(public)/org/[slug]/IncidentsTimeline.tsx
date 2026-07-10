@@ -56,14 +56,18 @@ export const IncidentsTimeline: React.FC<IncidentsTimelineProps> = ({ incidents 
               </div>
 
               <div className="flex items-center gap-2">
-                <span className={`text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full ${severityColor[incident.severity]}`}>
+                <span
+                  className={`text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full ${severityColor[incident.severity]}`}
+                >
                   {incident.severity}
                 </span>
-                <span className={`text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full ${
-                  incident.status === 'RESOLVED'
-                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'
-                    : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
-                }`}>
+                <span
+                  className={`text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full ${
+                    incident.status === 'RESOLVED'
+                      ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'
+                      : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
+                  }`}
+                >
                   {statusLabel[incident.status]}
                 </span>
               </div>
@@ -94,9 +98,13 @@ export const IncidentsTimeline: React.FC<IncidentsTimelineProps> = ({ incidents 
                 return (
                   <div key={update.id} className="relative space-y-1">
                     {/* Bullet marker */}
-                    <div className={`absolute -left-[23px] top-1.5 h-3 w-3 rounded-full border-2 border-white dark:border-zinc-950 ${
-                      uIdx === 0 && incident.status !== 'RESOLVED' ? 'bg-yellow-500 animate-pulse' : 'bg-zinc-400 dark:bg-zinc-600'
-                    }`} />
+                    <div
+                      className={`absolute -left-[23px] top-1.5 h-3 w-3 rounded-full border-2 border-white dark:border-zinc-950 ${
+                        uIdx === 0 && incident.status !== 'RESOLVED'
+                          ? 'bg-yellow-500 animate-pulse'
+                          : 'bg-zinc-400 dark:bg-zinc-600'
+                      }`}
+                    />
 
                     <div className="flex items-baseline gap-2">
                       <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">

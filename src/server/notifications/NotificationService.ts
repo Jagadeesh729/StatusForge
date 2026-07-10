@@ -2,8 +2,21 @@
 
 export interface INotificationProvider {
   sendVerificationEmail(_email: string, _orgName: string, _token: string): Promise<void>;
-  sendIncidentAlert(_email: string, _orgName: string, _title: string, _status: string, _severity: string): Promise<void>;
-  sendMaintenanceAlert(_email: string, _orgName: string, _title: string, _status: string, _start: Date, _end: Date): Promise<void>;
+  sendIncidentAlert(
+    _email: string,
+    _orgName: string,
+    _title: string,
+    _status: string,
+    _severity: string
+  ): Promise<void>;
+  sendMaintenanceAlert(
+    _email: string,
+    _orgName: string,
+    _title: string,
+    _status: string,
+    _start: Date,
+    _end: Date
+  ): Promise<void>;
 }
 
 export class ConsoleNotificationProvider implements INotificationProvider {
@@ -20,7 +33,13 @@ ${url}
     `);
   }
 
-  async sendIncidentAlert(email: string, orgName: string, title: string, status: string, severity: string): Promise<void> {
+  async sendIncidentAlert(
+    email: string,
+    orgName: string,
+    title: string,
+    status: string,
+    severity: string
+  ): Promise<void> {
     console.log(`
 ==================================================
 [EMAIL SEND MOCK: ALERT]
@@ -34,7 +53,14 @@ Body: We have posted an update to an active incident:
     `);
   }
 
-  async sendMaintenanceAlert(email: string, orgName: string, title: string, status: string, start: Date, end: Date): Promise<void> {
+  async sendMaintenanceAlert(
+    email: string,
+    orgName: string,
+    title: string,
+    status: string,
+    start: Date,
+    end: Date
+  ): Promise<void> {
     console.log(`
 ==================================================
 [EMAIL SEND MOCK: MAINTENANCE]
@@ -60,11 +86,24 @@ export class NotificationService {
     await this.provider.sendVerificationEmail(email, orgName, token);
   }
 
-  async notifyIncident(email: string, orgName: string, title: string, status: string, severity: string): Promise<void> {
+  async notifyIncident(
+    email: string,
+    orgName: string,
+    title: string,
+    status: string,
+    severity: string
+  ): Promise<void> {
     await this.provider.sendIncidentAlert(email, orgName, title, status, severity);
   }
 
-  async notifyMaintenance(email: string, orgName: string, title: string, status: string, start: Date, end: Date): Promise<void> {
+  async notifyMaintenance(
+    email: string,
+    orgName: string,
+    title: string,
+    status: string,
+    start: Date,
+    end: Date
+  ): Promise<void> {
     await this.provider.sendMaintenanceAlert(email, orgName, title, status, start, end);
   }
 }

@@ -34,8 +34,8 @@ const serviceOrderSchema = z.object({
 const reorderSchema = z.array(serviceOrderSchema);
 
 /**
-   * Helper to build request context from NextAuth session and request headers.
-   */
+ * Helper to build request context from NextAuth session and request headers.
+ */
 async function getAuthContext(): Promise<AuthenticatedContext | null> {
   const session = await getServerSession(authOptions);
   if (!session?.user || !session.user.organizationId) {
@@ -65,9 +65,7 @@ async function getAuthContext(): Promise<AuthenticatedContext | null> {
   };
 }
 
-export async function createServiceAction(
-  rawInput: unknown
-): Promise<ActionResponse<Service>> {
+export async function createServiceAction(rawInput: unknown): Promise<ActionResponse<Service>> {
   try {
     const ctx = await getAuthContext();
     if (!ctx) {
@@ -133,9 +131,7 @@ export async function updateServiceAction(
   }
 }
 
-export async function deleteServiceAction(
-  serviceId: string
-): Promise<ActionResponse<Service>> {
+export async function deleteServiceAction(serviceId: string): Promise<ActionResponse<Service>> {
   try {
     const ctx = await getAuthContext();
     if (!ctx) {
@@ -156,9 +152,7 @@ export async function deleteServiceAction(
   }
 }
 
-export async function reorderServicesAction(
-  rawInput: unknown
-): Promise<ActionResponse<void>> {
+export async function reorderServicesAction(rawInput: unknown): Promise<ActionResponse<void>> {
   try {
     const ctx = await getAuthContext();
     if (!ctx) {

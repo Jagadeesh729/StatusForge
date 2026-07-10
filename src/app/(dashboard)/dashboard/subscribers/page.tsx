@@ -42,7 +42,8 @@ export default async function SubscribersDashboardPage({ searchParams }: PagePro
           Alert Subscribers
         </h2>
         <p className="text-xs text-zinc-500">
-          Monitor double opt-in email subscription states, resend verification links, or remove active subscriptions.
+          Monitor double opt-in email subscription states, resend verification links, or remove
+          active subscriptions.
         </p>
       </div>
 

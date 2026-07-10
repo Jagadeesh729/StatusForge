@@ -5,7 +5,10 @@ import { Incident, IncidentUpdate, IncidentAffectedService, Service } from '@pri
 import { useRouter } from 'next/navigation';
 import { DataTable } from '../../../../components/ui/DataTable';
 import { IncidentForm } from './IncidentForm';
-import { addIncidentUpdateAction, resolveIncidentAction } from '../../../../features/admin/actions/incidents.actions';
+import {
+  addIncidentUpdateAction,
+  resolveIncidentAction,
+} from '../../../../features/admin/actions/incidents.actions';
 import { Plus, CheckCircle, MessageSquare, AlertTriangle } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -30,21 +33,36 @@ const resolveSchema = z.object({
   message: z.string().min(1, 'Resolution message is required').max(1000),
 });
 
-export const IncidentsClientView: React.FC<IncidentsClientViewProps> = ({ initialIncidents, services }) => {
+export const IncidentsClientView: React.FC<IncidentsClientViewProps> = ({
+  initialIncidents,
+  services,
+}) => {
   const router = useRouter();
   const [isAddingIncident, setIsAddingIncident] = useState(false);
-  const [activeUpdateIncident, setActiveUpdateIncident] = useState<IncidentWithRelations | null>(null);
-  const [activeResolveIncident, setActiveResolveIncident] = useState<IncidentWithRelations | null>(null);
+  const [activeUpdateIncident, setActiveUpdateIncident] = useState<IncidentWithRelations | null>(
+    null
+  );
+  const [activeResolveIncident, setActiveResolveIncident] = useState<IncidentWithRelations | null>(
+    null
+  );
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   // Forms
-  const { register: registerUpdate, handleSubmit: handleUpdateSubmit, reset: resetUpdate } = useForm({
+  const {
+    register: registerUpdate,
+    handleSubmit: handleUpdateSubmit,
+    reset: resetUpdate,
+  } = useForm({
     resolver: zodResolver(updateSchema),
     defaultValues: { status: 'INVESTIGATING', message: '' },
   });
 
-  const { register: registerResolve, handleSubmit: handleResolveSubmit, reset: resetResolve } = useForm({
+  const {
+    register: registerResolve,
+    handleSubmit: handleResolveSubmit,
+    reset: resetResolve,
+  } = useForm({
     resolver: zodResolver(resolveSchema),
     defaultValues: { message: '' },
   });
@@ -123,7 +141,9 @@ export const IncidentsClientView: React.FC<IncidentsClientViewProps> = ({ initia
         else if (item.severity === 'MAJOR') color = 'text-orange-600 bg-orange-500/10';
         else if (item.severity === 'CRITICAL') color = 'text-red-600 bg-red-500/10';
         return (
-          <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${color}`}>
+          <span
+            className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${color}`}
+          >
             {item.severity}
           </span>
         );
@@ -133,12 +153,18 @@ export const IncidentsClientView: React.FC<IncidentsClientViewProps> = ({ initia
       header: 'Status',
       accessor: (item: IncidentWithRelations) => {
         let color = 'bg-zinc-150 text-zinc-650';
-        if (item.status === 'INVESTIGATING') color = 'bg-blue-500/10 text-blue-650 dark:text-blue-450';
-        else if (item.status === 'IDENTIFIED') color = 'bg-amber-500/10 text-amber-650 dark:text-amber-450';
-        else if (item.status === 'MONITORING') color = 'bg-purple-500/10 text-purple-650 dark:text-purple-450';
-        else if (item.status === 'RESOLVED') color = 'bg-emerald-500/10 text-emerald-650 dark:text-emerald-450';
+        if (item.status === 'INVESTIGATING')
+          color = 'bg-blue-500/10 text-blue-650 dark:text-blue-450';
+        else if (item.status === 'IDENTIFIED')
+          color = 'bg-amber-500/10 text-amber-650 dark:text-amber-450';
+        else if (item.status === 'MONITORING')
+          color = 'bg-purple-500/10 text-purple-650 dark:text-purple-450';
+        else if (item.status === 'RESOLVED')
+          color = 'bg-emerald-500/10 text-emerald-650 dark:text-emerald-450';
         return (
-          <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${color}`}>
+          <span
+            className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${color}`}
+          >
             {item.status}
           </span>
         );
@@ -185,7 +211,9 @@ export const IncidentsClientView: React.FC<IncidentsClientViewProps> = ({ initia
                 </button>
               </>
             )}
-            {isResolved && <span className="text-xs text-zinc-400 dark:text-zinc-500 font-medium">Archived</span>}
+            {isResolved && (
+              <span className="text-xs text-zinc-400 dark:text-zinc-500 font-medium">Archived</span>
+            )}
           </div>
         );
       },
@@ -210,10 +238,18 @@ export const IncidentsClientView: React.FC<IncidentsClientViewProps> = ({ initia
       {/* Forms/Table */}
       {isAddingIncident ? (
         <div className="animate-in fade-in slide-in-from-bottom-2 duration-200">
-          <IncidentForm services={services} onSuccess={handleFormSuccess} onCancel={() => setIsAddingIncident(false)} />
+          <IncidentForm
+            services={services}
+            onSuccess={handleFormSuccess}
+            onCancel={() => setIsAddingIncident(false)}
+          />
         </div>
       ) : (
-        <DataTable data={initialIncidents} columns={columns} emptyMessage="No incidents declared yet." />
+        <DataTable
+          data={initialIncidents}
+          columns={columns}
+          emptyMessage="No incidents declared yet."
+        />
       )}
 
       {/* 1. Add Timeline Update Modal */}
@@ -250,7 +286,10 @@ export const IncidentsClientView: React.FC<IncidentsClientViewProps> = ({ initia
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="update-message-textarea" className="text-xs font-semibold text-zinc-500">
+              <label
+                htmlFor="update-message-textarea"
+                className="text-xs font-semibold text-zinc-500"
+              >
                 Timeline Message
               </label>
               <textarea
@@ -302,7 +341,8 @@ export const IncidentsClientView: React.FC<IncidentsClientViewProps> = ({ initia
                   Resolve Incident Outage
                 </h3>
                 <p className="text-[11px] text-zinc-400">
-                  Resolving will automatically restore all associated affected systems to operational status.
+                  Resolving will automatically restore all associated affected systems to
+                  operational status.
                 </p>
               </div>
             </div>
@@ -314,7 +354,10 @@ export const IncidentsClientView: React.FC<IncidentsClientViewProps> = ({ initia
             )}
 
             <div className="space-y-1">
-              <label htmlFor="resolve-message-textarea" className="text-xs font-semibold text-zinc-500">
+              <label
+                htmlFor="resolve-message-textarea"
+                className="text-xs font-semibold text-zinc-500"
+              >
                 Resolution timeline message
               </label>
               <textarea

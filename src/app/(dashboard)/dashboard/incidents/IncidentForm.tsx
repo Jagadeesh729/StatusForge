@@ -12,7 +12,9 @@ const incidentFormSchema = z.object({
   status: z.enum(['INVESTIGATING', 'IDENTIFIED', 'MONITORING', 'RESOLVED']),
   severity: z.enum(['MINOR', 'MAJOR', 'CRITICAL']),
   updateMessage: z.string().min(1, 'Initial update message is required').max(1000),
-  affectedServiceIds: z.array(z.string().uuid()).min(1, 'At least one affected service is required'),
+  affectedServiceIds: z
+    .array(z.string().uuid())
+    .min(1, 'At least one affected service is required'),
 });
 
 type IncidentFormValues = z.infer<typeof incidentFormSchema>;
@@ -77,7 +79,10 @@ export const IncidentForm: React.FC<IncidentFormProps> = ({ services, onSuccess,
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-xl shadow-sm">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="space-y-4 max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-xl shadow-sm"
+    >
       <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-50 border-b border-zinc-100 dark:border-zinc-850 pb-3">
         Declare New System Incident
       </h3>
@@ -101,7 +106,9 @@ export const IncidentForm: React.FC<IncidentFormProps> = ({ services, onSuccess,
           disabled={isLoading}
         />
         {errors.title && (
-          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">{errors.title.message}</p>
+          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">
+            {errors.title.message}
+          </p>
         )}
       </div>
 
@@ -121,7 +128,9 @@ export const IncidentForm: React.FC<IncidentFormProps> = ({ services, onSuccess,
           <option value="CRITICAL">Critical System Outage</option>
         </select>
         {errors.severity && (
-          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">{errors.severity.message}</p>
+          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">
+            {errors.severity.message}
+          </p>
         )}
       </div>
 
@@ -141,7 +150,9 @@ export const IncidentForm: React.FC<IncidentFormProps> = ({ services, onSuccess,
           <option value="MONITORING">Monitoring</option>
         </select>
         {errors.status && (
-          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">{errors.status.message}</p>
+          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">
+            {errors.status.message}
+          </p>
         )}
       </div>
 
@@ -161,14 +172,19 @@ export const IncidentForm: React.FC<IncidentFormProps> = ({ services, onSuccess,
                 className="rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500 h-3.5 w-3.5"
                 disabled={isLoading}
               />
-              <label htmlFor={`check-${svc.id}`} className="text-xs text-zinc-700 dark:text-zinc-350 select-none cursor-pointer">
+              <label
+                htmlFor={`check-${svc.id}`}
+                className="text-xs text-zinc-700 dark:text-zinc-350 select-none cursor-pointer"
+              >
                 {svc.name}
               </label>
             </div>
           ))}
         </div>
         {errors.affectedServiceIds && (
-          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">{errors.affectedServiceIds.message}</p>
+          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">
+            {errors.affectedServiceIds.message}
+          </p>
         )}
       </div>
 
@@ -186,7 +202,9 @@ export const IncidentForm: React.FC<IncidentFormProps> = ({ services, onSuccess,
           disabled={isLoading}
         />
         {errors.updateMessage && (
-          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">{errors.updateMessage.message}</p>
+          <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">
+            {errors.updateMessage.message}
+          </p>
         )}
       </div>
 

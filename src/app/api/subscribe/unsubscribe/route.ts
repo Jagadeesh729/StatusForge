@@ -9,7 +9,11 @@ export async function GET(req: NextRequest) {
 
   if (!token) {
     return new Response(
-      renderHtml('Missing Unsubscribe Token', 'The unsubscribe token parameter is missing from the request URL.', true),
+      renderHtml(
+        'Missing Unsubscribe Token',
+        'The unsubscribe token parameter is missing from the request URL.',
+        true
+      ),
       { headers: { 'content-type': 'text/html' }, status: 400 }
     );
   }
@@ -17,12 +21,20 @@ export async function GET(req: NextRequest) {
   try {
     await subscriberService.unsubscribe(token);
     return new Response(
-      renderHtml('Successfully Unsubscribed', 'You have been successfully unsubscribed from system alert updates.', false),
+      renderHtml(
+        'Successfully Unsubscribed',
+        'You have been successfully unsubscribed from system alert updates.',
+        false
+      ),
       { headers: { 'content-type': 'text/html' } }
     );
   } catch (err: any) {
     return new Response(
-      renderHtml('Unsubscribe Failed', err.message || 'The unsubscribe verification token is invalid or expired.', true),
+      renderHtml(
+        'Unsubscribe Failed',
+        err.message || 'The unsubscribe verification token is invalid or expired.',
+        true
+      ),
       { headers: { 'content-type': 'text/html' }, status: 400 }
     );
   }

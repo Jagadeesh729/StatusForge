@@ -21,8 +21,8 @@ export class PrismaServiceRepository implements IServiceRepository {
     });
   }
 
-  async findById(id: string): Promise<Service | null> {
-    return db.service.findFirst({
+  async findById(id: string, tx?: Prisma.TransactionClient): Promise<Service | null> {
+    return this.getClient(tx).service.findFirst({
       where: {
         id,
         deletedAt: null,
@@ -71,7 +71,11 @@ export class PrismaServiceRepository implements IServiceRepository {
     });
   }
 
-  async update(id: string, data: Prisma.ServiceUpdateInput, tx?: Prisma.TransactionClient): Promise<Service> {
+  async update(
+    id: string,
+    data: Prisma.ServiceUpdateInput,
+    tx?: Prisma.TransactionClient
+  ): Promise<Service> {
     return this.getClient(tx).service.update({
       where: { id },
       data,
@@ -86,7 +90,10 @@ export class PrismaServiceRepository implements IServiceRepository {
     });
   }
 
-  async reorder(serviceOrders: { id: string; orderIndex: number }[], tx?: Prisma.TransactionClient): Promise<void> {
+  async reorder(
+    serviceOrders: { id: string; orderIndex: number }[],
+    tx?: Prisma.TransactionClient
+  ): Promise<void> {
     const client = this.getClient(tx);
     for (const order of serviceOrders) {
       await client.service.update({

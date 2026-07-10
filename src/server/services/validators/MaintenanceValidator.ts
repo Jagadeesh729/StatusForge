@@ -6,7 +6,9 @@ export class MaintenanceValidator {
    */
   validateDateRange(scheduledStart: Date, scheduledEnd: Date): void {
     if (scheduledEnd <= scheduledStart) {
-      throw new BusinessValidationError('The scheduled end date and time must be after the scheduled start date and time.');
+      throw new BusinessValidationError(
+        'The scheduled end date and time must be after the scheduled start date and time.'
+      );
     }
   }
 

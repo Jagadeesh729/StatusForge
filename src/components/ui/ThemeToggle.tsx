@@ -10,7 +10,7 @@ export const ThemeToggle: React.FC = () => {
     // Check initial local storage or default preferences
     const saved = localStorage.getItem('theme');
     const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
+
     if (saved === 'light' || (!saved && !systemPrefersDark)) {
       setTheme('light');
       document.documentElement.classList.remove('dark');

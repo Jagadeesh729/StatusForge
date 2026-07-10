@@ -13,10 +13,14 @@ interface MaintenanceClientViewProps {
   initialMaintenance: Maintenance[];
 }
 
-export const MaintenanceClientView: React.FC<MaintenanceClientViewProps> = ({ initialMaintenance }) => {
+export const MaintenanceClientView: React.FC<MaintenanceClientViewProps> = ({
+  initialMaintenance,
+}) => {
   const router = useRouter();
   const [maintenanceList] = useState<Maintenance[]>(initialMaintenance);
-  const [activeFormMaintenance, setActiveFormMaintenance] = useState<Maintenance | null | undefined>(undefined);
+  const [activeFormMaintenance, setActiveFormMaintenance] = useState<
+    Maintenance | null | undefined
+  >(undefined);
   const [maintenanceToDelete, setMaintenanceToDelete] = useState<Maintenance | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -42,7 +46,9 @@ export const MaintenanceClientView: React.FC<MaintenanceClientViewProps> = ({ in
         setDeleteError(res.error);
       }
     } catch (err) {
-      setDeleteError('An unexpected system error occurred while deleting the maintenance schedule.');
+      setDeleteError(
+        'An unexpected system error occurred while deleting the maintenance schedule.'
+      );
     } finally {
       setIsDeleting(false);
     }
@@ -66,13 +72,19 @@ export const MaintenanceClientView: React.FC<MaintenanceClientViewProps> = ({ in
       header: 'Status',
       accessor: (item: Maintenance) => {
         let badgeColor = 'bg-zinc-100 text-zinc-650 dark:bg-zinc-900/50 dark:text-zinc-400';
-        if (item.status === 'SCHEDULED') badgeColor = 'bg-blue-500/10 text-blue-650 dark:text-blue-450';
-        else if (item.status === 'IN_PROGRESS') badgeColor = 'bg-amber-500/10 text-amber-650 dark:text-amber-450';
-        else if (item.status === 'COMPLETED') badgeColor = 'bg-emerald-500/10 text-emerald-650 dark:text-emerald-450';
-        else if (item.status === 'CANCELLED') badgeColor = 'bg-red-500/10 text-red-650 dark:text-red-450';
+        if (item.status === 'SCHEDULED')
+          badgeColor = 'bg-blue-500/10 text-blue-650 dark:text-blue-450';
+        else if (item.status === 'IN_PROGRESS')
+          badgeColor = 'bg-amber-500/10 text-amber-650 dark:text-amber-450';
+        else if (item.status === 'COMPLETED')
+          badgeColor = 'bg-emerald-500/10 text-emerald-650 dark:text-emerald-450';
+        else if (item.status === 'CANCELLED')
+          badgeColor = 'bg-red-500/10 text-red-650 dark:text-red-450';
 
         return (
-          <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${badgeColor}`}>
+          <span
+            className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${badgeColor}`}
+          >
             {item.status.replace('_', ' ')}
           </span>
         );
@@ -83,10 +95,16 @@ export const MaintenanceClientView: React.FC<MaintenanceClientViewProps> = ({ in
       accessor: (item: Maintenance) => (
         <div className="text-xs text-zinc-500 dark:text-zinc-450 leading-relaxed font-mono">
           <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500">START: </span>
-          {new Date(item.scheduledStart).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })}
+          {new Date(item.scheduledStart).toLocaleString(undefined, {
+            dateStyle: 'short',
+            timeStyle: 'short',
+          })}
           <br />
           <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500">END: </span>
-          {new Date(item.scheduledEnd).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })}
+          {new Date(item.scheduledEnd).toLocaleString(undefined, {
+            dateStyle: 'short',
+            timeStyle: 'short',
+          })}
         </div>
       ),
     },
@@ -150,7 +168,11 @@ export const MaintenanceClientView: React.FC<MaintenanceClientViewProps> = ({ in
           />
         </div>
       ) : (
-        <DataTable data={maintenanceList} columns={columns} emptyMessage="No system maintenance scheduled." />
+        <DataTable
+          data={maintenanceList}
+          columns={columns}
+          emptyMessage="No system maintenance scheduled."
+        />
       )}
 
       {/* Delete dialog */}

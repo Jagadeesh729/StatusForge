@@ -17,7 +17,8 @@ export const UptimeGrid: React.FC<UptimeGridProps> = ({ history }) => {
 
   // Status-to-Color mappings
   const statusColors: Record<SystemStatus | 'NO_DATA', string> = {
-    OPERATIONAL: 'bg-emerald-500 hover:bg-emerald-400 dark:bg-emerald-600 dark:hover:bg-emerald-500',
+    OPERATIONAL:
+      'bg-emerald-500 hover:bg-emerald-400 dark:bg-emerald-600 dark:hover:bg-emerald-500',
     DEGRADED: 'bg-yellow-500 hover:bg-yellow-400 dark:bg-yellow-600 dark:hover:bg-yellow-500',
     PARTIAL_OUTAGE: 'bg-orange-500 hover:bg-orange-400 dark:bg-orange-600 dark:hover:bg-orange-500',
     MAJOR_OUTAGE: 'bg-red-500 hover:bg-red-400 dark:bg-red-600 dark:hover:bg-red-500',

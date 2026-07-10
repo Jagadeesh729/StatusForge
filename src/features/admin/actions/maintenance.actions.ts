@@ -29,8 +29,8 @@ const updateMaintenanceSchema = z.object({
 });
 
 /**
-   * Helper to build request context from NextAuth session and request headers.
-   */
+ * Helper to build request context from NextAuth session and request headers.
+ */
 async function getAuthContext(): Promise<AuthenticatedContext | null> {
   const session = await getServerSession(authOptions);
   if (!session?.user || !session.user.organizationId) {

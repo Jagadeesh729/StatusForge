@@ -5,7 +5,10 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Maintenance } from '@prisma/client';
-import { createMaintenanceAction, updateMaintenanceAction } from '../../../../features/admin/actions/maintenance.actions';
+import {
+  createMaintenanceAction,
+  updateMaintenanceAction,
+} from '../../../../features/admin/actions/maintenance.actions';
 
 const maintenanceFormSchema = z.object({
   title: z.string().min(1, 'Title is required').max(100),
@@ -22,7 +25,11 @@ interface MaintenanceFormProps {
   onCancel: () => void;
 }
 
-export const MaintenanceForm: React.FC<MaintenanceFormProps> = ({ maintenance, onSuccess, onCancel }) => {
+export const MaintenanceForm: React.FC<MaintenanceFormProps> = ({
+  maintenance,
+  onSuccess,
+  onCancel,
+}) => {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -83,7 +90,10 @@ export const MaintenanceForm: React.FC<MaintenanceFormProps> = ({ maintenance, o
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-xl shadow-sm">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="space-y-4 max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-xl shadow-sm"
+    >
       <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-50 border-b border-zinc-100 dark:border-zinc-850 pb-3">
         {maintenance ? 'Edit Scheduled Maintenance' : 'Schedule System Maintenance'}
       </h3>
@@ -107,7 +117,9 @@ export const MaintenanceForm: React.FC<MaintenanceFormProps> = ({ maintenance, o
           disabled={isLoading}
         />
         {errors.title && (
-          <p className="text-[10px] font-semibold text-red-555 dark:text-red-400">{errors.title.message}</p>
+          <p className="text-[10px] font-semibold text-red-555 dark:text-red-400">
+            {errors.title.message}
+          </p>
         )}
       </div>
 
@@ -125,7 +137,9 @@ export const MaintenanceForm: React.FC<MaintenanceFormProps> = ({ maintenance, o
           disabled={isLoading}
         />
         {errors.description && (
-          <p className="text-[10px] font-semibold text-red-555 dark:text-red-400">{errors.description.message}</p>
+          <p className="text-[10px] font-semibold text-red-555 dark:text-red-400">
+            {errors.description.message}
+          </p>
         )}
       </div>
 
@@ -144,7 +158,9 @@ export const MaintenanceForm: React.FC<MaintenanceFormProps> = ({ maintenance, o
             disabled={isLoading}
           />
           {errors.scheduledStart && (
-            <p className="text-[10px] font-semibold text-red-555 dark:text-red-400">{errors.scheduledStart.message}</p>
+            <p className="text-[10px] font-semibold text-red-555 dark:text-red-400">
+              {errors.scheduledStart.message}
+            </p>
           )}
         </div>
 
@@ -161,7 +177,9 @@ export const MaintenanceForm: React.FC<MaintenanceFormProps> = ({ maintenance, o
             disabled={isLoading}
           />
           {errors.scheduledEnd && (
-            <p className="text-[10px] font-semibold text-red-555 dark:text-red-400">{errors.scheduledEnd.message}</p>
+            <p className="text-[10px] font-semibold text-red-555 dark:text-red-400">
+              {errors.scheduledEnd.message}
+            </p>
           )}
         </div>
       </div>

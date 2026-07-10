@@ -35,7 +35,8 @@ export const authOptions: NextAuthOptions = {
         }
 
         const socketReq = req as { socket?: { remoteAddress?: string } };
-        const ipAddress = (req?.headers?.['x-forwarded-for'] as string) || socketReq?.socket?.remoteAddress;
+        const ipAddress =
+          (req?.headers?.['x-forwarded-for'] as string) || socketReq?.socket?.remoteAddress;
         const userAgent = req?.headers?.['user-agent'] as string;
 
         try {

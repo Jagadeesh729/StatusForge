@@ -41,7 +41,9 @@ export async function deleteSubscriberAction(subscriberId: string): Promise<Acti
   }
 }
 
-export async function resendVerificationAction(subscriberId: string): Promise<ActionResponse<void>> {
+export async function resendVerificationAction(
+  subscriberId: string
+): Promise<ActionResponse<void>> {
   try {
     const ctx = await getAuthContext();
     if (!ctx) {

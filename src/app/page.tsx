@@ -16,7 +16,8 @@ export default function Home() {
             StatusForge
           </h1>
           <p className="text-zinc-500 dark:text-zinc-400 text-sm">
-            Developer-first status portals, metric timelines, and active incident response dashboards.
+            Developer-first status portals, metric timelines, and active incident response
+            dashboards.
           </p>
         </div>
 

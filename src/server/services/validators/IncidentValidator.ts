@@ -13,7 +13,9 @@ export class IncidentValidator {
    */
   validateAffectedServices(affectedServiceIds: string[]): void {
     if (!affectedServiceIds || affectedServiceIds.length === 0) {
-      throw new BusinessValidationError('An incident must affect at least one system component or service.');
+      throw new BusinessValidationError(
+        'An incident must affect at least one system component or service.'
+      );
     }
   }
 
@@ -26,7 +28,9 @@ export class IncidentValidator {
       throw new BusinessValidationError('Incident not found.');
     }
     if (incident.status === 'RESOLVED') {
-      throw new BusinessValidationError('This incident has already been resolved and cannot be modified.');
+      throw new BusinessValidationError(
+        'This incident has already been resolved and cannot be modified.'
+      );
     }
   }
 }

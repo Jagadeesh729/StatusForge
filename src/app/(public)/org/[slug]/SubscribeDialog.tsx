@@ -19,7 +19,9 @@ interface SubscribeDialogProps {
 
 export const SubscribeDialog: React.FC<SubscribeDialogProps> = ({ orgSlug }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [statusState, setStatusState] = useState<'IDLE' | 'SUCCESS' | 'ALREADY_SUBSCRIBED' | 'RESENT' | 'ERROR'>('IDLE');
+  const [statusState, setStatusState] = useState<
+    'IDLE' | 'SUCCESS' | 'ALREADY_SUBSCRIBED' | 'RESENT' | 'ERROR'
+  >('IDLE');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -97,7 +99,8 @@ export const SubscribeDialog: React.FC<SubscribeDialogProps> = ({ orgSlug }) => 
                       Subscribe to Alert Updates
                     </h3>
                     <p className="text-xs text-zinc-400 dark:text-zinc-500 leading-normal">
-                      Get real-time email alerts whenever outages are declared or maintenance is scheduled.
+                      Get real-time email alerts whenever outages are declared or maintenance is
+                      scheduled.
                     </p>
                   </div>
                 </div>
@@ -110,7 +113,10 @@ export const SubscribeDialog: React.FC<SubscribeDialogProps> = ({ orgSlug }) => 
                 )}
 
                 <div className="space-y-1">
-                  <label htmlFor="subscribe-email" className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
+                  <label
+                    htmlFor="subscribe-email"
+                    className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider"
+                  >
                     Email Address
                   </label>
                   <input
@@ -123,7 +129,9 @@ export const SubscribeDialog: React.FC<SubscribeDialogProps> = ({ orgSlug }) => 
                     autoFocus
                   />
                   {errors.email && (
-                    <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">{errors.email.message}</p>
+                    <p className="text-[10px] font-semibold text-red-550 dark:text-red-400">
+                      {errors.email.message}
+                    </p>
                   )}
                 </div>
 
@@ -157,7 +165,8 @@ export const SubscribeDialog: React.FC<SubscribeDialogProps> = ({ orgSlug }) => 
                       Verification Link Sent
                     </h3>
                     <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-normal">
-                      We have sent a confirmation email to verify your address. Please click the link to activate your updates subscription.
+                      We have sent a confirmation email to verify your address. Please click the
+                      link to activate your updates subscription.
                     </p>
                   </div>
                 )}
@@ -168,7 +177,8 @@ export const SubscribeDialog: React.FC<SubscribeDialogProps> = ({ orgSlug }) => 
                       Verification Link Resent
                     </h3>
                     <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-normal">
-                      A fresh verification link has been sent to your email address. It will remain active for the next 24 hours.
+                      A fresh verification link has been sent to your email address. It will remain
+                      active for the next 24 hours.
                     </p>
                   </div>
                 )}
@@ -179,7 +189,8 @@ export const SubscribeDialog: React.FC<SubscribeDialogProps> = ({ orgSlug }) => 
                       Already Subscribed
                     </h3>
                     <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-normal">
-                      Your email address is already verified and actively subscribed to system status updates.
+                      Your email address is already verified and actively subscribed to system
+                      status updates.
                     </p>
                   </div>
                 )}

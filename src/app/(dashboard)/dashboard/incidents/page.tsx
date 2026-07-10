@@ -55,7 +55,8 @@ export default async function IncidentsDashboardPage() {
           System Alerts & Outages
         </h2>
         <p className="text-xs text-zinc-500">
-          Declare incidents, publish timeline updates, and restore system components back to operational parameters.
+          Declare incidents, publish timeline updates, and restore system components back to
+          operational parameters.
         </p>
       </div>
 
