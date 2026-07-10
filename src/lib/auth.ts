@@ -83,6 +83,19 @@ export const authOptions: NextAuthOptions = {
         token.role = user.role;
       }
 
+      // Resolve database context dynamically for OAuth (Google) users by email
+      if (token.email && !token.organizationId) {
+        const authService = new AuthService();
+        const payload = await authService.getSessionPayloadByEmail(token.email);
+        if (payload) {
+          token.userId = payload.userId;
+          token.organizationId = payload.organizationId;
+          token.workspaceId = payload.workspaceId;
+          token.role = payload.role;
+          if (payload.name) token.name = payload.name;
+        }
+      }
+
       // Log session refresh events
       if (trigger === 'update') {
         const authService = new AuthService();

@@ -86,6 +86,30 @@ export class AuthService {
   }
 
   /**
+   * Resolves session details by email (for OAuth/Google logins).
+   */
+  async getSessionPayloadByEmail(email: string): Promise<SessionPayload | null> {
+    const user = await this.userRepository.findByEmail(email);
+    if (!user) return null;
+
+    const userDetails = await this.userRepository.findById(user.id);
+    const membership = userDetails?.memberships[0] || null;
+    const orgId = membership?.orgId || null;
+    const workspaceId = membership?.organization.workspaces[0]?.id || null;
+    const role = membership?.role || null;
+
+    return {
+      userId: user.id,
+      email: user.email,
+      organizationId: orgId,
+      workspaceId,
+      role,
+      name: email.split('@')[0],
+      image: null,
+    };
+  }
+
+  /**
    * Helper to write audit trail logs
    */
   async logAuthEvent(params: {
